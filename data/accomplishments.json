@@ -1134,9 +1134,9 @@
       "number": 99,
       "series": "core",
       "vibe": "degenerate",
-      "title": "Fixed or picked up someone else's wrecked or broken bike. Being there when they call you.",
+      "title": "Came to a lot day \"just to watch\" and stayed six hours",
       "proof": "Witnessed",
-      "capstone": true,
+      "capstone": false,
       "status": "active",
       "added": "2026-11-24",
       "retired": null
@@ -1145,9 +1145,9 @@
       "number": 100,
       "series": "core",
       "vibe": "degenerate",
-      "title": "Came to a lot day \"just to watch\" and stayed six hours",
+      "title": "Fixed or picked up someone else's wrecked or broken bike. Being there when they call you.",
       "proof": "Witnessed",
-      "capstone": false,
+      "capstone": true,
       "status": "active",
       "added": "2026-11-24",
       "retired": null
