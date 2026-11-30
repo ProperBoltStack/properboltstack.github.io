@@ -4,65 +4,44 @@ How the site works and how to change it, without needing to touch the front-end 
 
 ## How the pieces fit
 
-| File | What it is | How often you'll touch it |
+| Piece | What it is | How often you'll touch it |
 | --- | --- | --- |
-| `data/accomplishments.json` | The list: vibes, series and every accomplishment. The only copy anywhere. | Any time the list changes |
-| `scripts/check_list.py` | Checks the list for mistakes. GitHub runs it on every push. | Rarely |
-| `scripts/smoke_test.py` | Loads the site in a real browser and checks the list, the rod, the filters and the proposal form. GitHub runs it after the list check. | Rarely |
+| The Proper BoltStack database | The list: vibes, colors, every accomplishment with its number, proof and capstone flag. The only copy anywhere. Lives in the LotDaze Supabase project (schema `pbs`) | Any time the list changes |
+| `app.js` | Reads the list from the database (`fn_pbs_catalog()`), builds the rod and the vibe sections, sends proposals to Formspree | Rarely |
 | `index.html` | The page's wording and layout | When the copy changes |
-| `app.js` | Loads the list, builds the vibe sections, sends proposals to Formspree | Rarely |
+| `scripts/smoke_test.py` | Loads the site in a real browser and checks the list, the rod, the filters and the proposal form. GitHub runs it on every push | Rarely |
+| `scripts/fixtures/catalog.json` | A copy of the list in the shape the database returns it, used only by the smoke test (it never calls the real database) | Only if the test needs new cases |
 
-The site is GitHub Pages: whatever is on the `main` branch is live at https://properboltstack.github.io within a minute or two of a push. There's no build step.
+The site is GitHub Pages: whatever is on the `main` branch is live at https://properboltstack.github.io within a minute or two of a push. There's no build step. A change to the list shows up on the site as soon as it's in the database, with no push needed.
 
 ## Changing the list
 
-### The easy way: in the browser
-
-1. Open `data/accomplishments.json` on GitHub and click the pencil icon.
-2. Make the change and click **Commit changes**.
-3. Wait a minute or two, then check the site.
-4. If a red X shows up next to your commit, click it. "check" means the list has a mistake; "smoke" means the page itself broke. Either one says exactly what's wrong.
-
-### On your computer
-
-1. Edit `data/accomplishments.json` in VS Code (it highlights JSON mistakes as you type).
-2. Run `python scripts/check_list.py`. If you changed `index.html` or `app.js`, also run `python scripts/smoke_test.py` (one-time setup: `pip install playwright` then `python -m playwright install chromium`).
-3. Commit and push.
-
-To preview the site locally, run `python -m http.server` in the repo folder and open http://localhost:8000. Opening `index.html` straight from the folder won't load the list, because browsers block that.
-
-### What an entry looks like
-
-```json
-{
-  "number": 30,
-  "series": "core",
-  "vibe": "stunts",
-  "title": "Ride in an organized stunt show or exhibition",
-  "proof": "Event lineup or organizer",
-  "capstone": true,
-  "status": "active",
-  "added": "2026-11-24",
-  "retired": null
-}
-```
-
-- `true`, `false` and `null` have no quotes. Everything else that's text does.
-- Every entry but the last needs a comma after its closing `}`.
-- The order of entries in the file doesn't matter. The site sorts by number.
-
-### Common changes
+The list moved from `data/accomplishments.json` into the database on 2026-11-30 (LotDaze migration 026).
+Change it with SQL in the Supabase SQL Editor, or in a LotDaze migration if you want it in git history.
+Copy-paste examples for each change are in LotDaze's `docs/pbs-catalog.md`
+(https://github.com/narlaq/lotdaze/blob/develop/docs/pbs-catalog.md):
 
 | Change | What to do |
 | --- | --- |
-| Add an approved proposal | New entry with the next unused number, today's date in `added`, `"retired": null` |
-| Fix wording | Edit `title` or `proof`. Fine for typos; if the meaning changes after launch, retire it and add a new number instead |
-| Retire one | Set `"status": "retired"` and put the date in `retired`. Never delete it: someone may have that washer |
-| Season drop | Add the series to the `series` list first (e.g. `{"key": "2027-season", "name": "2027 season drop"}`), then add entries with that series |
+| Add an approved proposal | `INSERT` with the next unused number (e.g. 101, code `N101`) |
+| Fix wording | `UPDATE … SET name = …`. Fine for typos; if the meaning changes after launch, retire it and add a new number instead |
+| Retire one | `UPDATE … SET status = 'retired'`. It leaves the site; washers already earned still verify |
+| Change a vibe's color | `UPDATE pbs.vibe SET color = …` |
+
+A name with a description shows as "Name: what to do" on the site (e.g. "The Sprout: show up to your
+first lot day or group ride").
 
 ### The one rule
 
-Before launch, numbers can be swapped freely. After launch, never renumber or reuse a number: a washer stamped #037 has to mean the same thing forever. The checker catches duplicate numbers, but it can't tell that you renumbered something.
+Never renumber or reuse a number: a washer stamped #037 has to mean the same thing forever. The database
+enforces it now. A number can't be changed once it's set, and nothing in the list can be deleted, only retired.
+
+## The database key
+
+`app.js` has `SUPABASE_URL` and `SUPABASE_KEY` at the top. The key is the project's **publishable
+("anon") key**, found in the Supabase dashboard under the project's API keys settings (Project Settings → API Keys at the time of writing; the menus move). It's meant to be public: every visitor's
+browser gets it, and the database only lets it read the list. Never put the secret/service_role key here.
+The smoke test fails with "SUPABASE_KEY is set in app.js" until the key is filled in.
 
 ## The look
 

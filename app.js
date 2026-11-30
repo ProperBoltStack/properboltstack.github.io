@@ -10,17 +10,45 @@ var LOTDAZE_URL = "https://lotdaze.recd-it.app";
 
 document.getElementById("lotdaze-link").href = LOTDAZE_URL;
 
-// The list itself lives in data/accomplishments.json. Only active items are shown.
-fetch("data/accomplishments.json", { cache: "no-cache" })
-  .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(function (data) {
-    var items = data.accomplishments
-      .filter(function (a) { return a.status === "active"; })
-      .map(function (a) { return { n: a.number, vibe: a.vibe, title: a.title, proof: a.proof, capstone: a.capstone, series: a.series }; });
-    // Show in number order, whatever order the file happens to be in.
-    items.sort(function (x, y) { return x.n - y.n; });
-    init(data.vibes, items);
-  })
+// THE LIST lives in the Proper BoltStack database (the LotDaze Supabase project), not in this repo.
+// The page reads it through fn_pbs_catalog(), a read-only function anyone may call. How to change the
+// list: https://github.com/narlaq/lotdaze/blob/develop/docs/pbs-catalog.md
+//
+// SUPABASE_KEY is the project's publishable ("anon") key. It is meant to be public (every visitor's
+// browser gets it), so it's fine in this file. Never put the secret/service_role key here.
+var SUPABASE_URL = "https://patqhjoxxicpmohrepfu.supabase.co";
+var SUPABASE_KEY = "sb_publishable_RuwrFsyjDD1plBBxRw3xoQ_hnDprqy4";
+
+function loadList() {
+  if (!SUPABASE_KEY) return Promise.reject(new Error("SUPABASE_KEY is empty"));
+  return fetch(SUPABASE_URL + "/rest/v1/rpc/fn_pbs_catalog", {
+    method: "POST",
+    headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
+    body: "{}",
+    cache: "no-cache"
+  }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+}
+
+// Turn the database rows into what the page draws: vibes in list order, items by number.
+// "SEAT_TIME" becomes the key "seat-time". A name with a description reads "Name: what to do".
+function fromRows(rows) {
+  var vibes = [], seen = {}, items = [];
+  rows.forEach(function (r) {
+    if (r.number == null) return;               // only numbered items are on the public list
+    var key = r.vibe_code.toLowerCase().replace(/_/g, "-");
+    if (!seen[key]) {
+      seen[key] = true;
+      vibes.push({ key: key, name: r.vibe, color: r.vibe_color || "#6b7178", note: r.vibe_description || "" });
+    }
+    var title = r.description ? r.name + ": " + r.description.charAt(0).toLowerCase() + r.description.slice(1) : r.name;
+    items.push({ n: r.number, vibe: key, title: title, proof: r.evidence_guidance || "", capstone: !!r.is_capstone, series: r.kind });
+  });
+  items.sort(function (x, y) { return x.n - y.n; });
+  return { vibes: vibes, items: items };
+}
+
+loadList()
+  .then(function (rows) { var l = fromRows(rows); init(l.vibes, l.items); })
   .catch(function () {
     document.getElementById("groups").innerHTML =
       '<p class="empty">The list didn\'t load. Refresh the page to try again.</p>';

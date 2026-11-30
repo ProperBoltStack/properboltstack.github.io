@@ -1,25 +1,16 @@
-# Runs scripts/check_list.py on every push and pull request.
-# A red X next to a commit on GitHub means the list has a problem; click it to see which one.
-name: Check the list
+# Loads the site in a real browser on every push and pull request and makes sure the list, the rod,
+# the filters and the proposal form all work. Takes about a minute.
+# The list itself lives in the Proper BoltStack database; the test answers the database call with
+# scripts/fixtures/catalog.json, so it never touches the real database.
+# A red X next to a commit on GitHub means something broke; click it to see which check.
+name: Check the site
 
 on:
   push:
   pull_request:
 
 jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python scripts/check_list.py
-
-  # Loads the site in a real browser and makes sure the list, the rod,
-  # the filters and the proposal form all work. Takes about a minute.
   smoke:
-    needs: check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
