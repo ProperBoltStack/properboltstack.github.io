@@ -6,218 +6,310 @@
   <title>Proper BoltStack | Get your propers</title>
   <meta name="description" content="Proper BoltStack: 100 riding accomplishments, each one earned as a colored washer and stamped by the rider who saw it happen. You can propose new ones too.">
   <style>
+    /* ===== Colors, fonts and sizes. Change these and the whole page follows. ===== */
     :root {
-      --bg: #111214;
-      --surface: #1a1c1f;
-      --surface-2: #222529;
-      --line: #2e3237;
-      --text: #f1f2f3;
-      --muted: #a2a8b0;
-      --accent: #e8742c;
-      --radius: 10px;
+      --bg: #111214;          /* page background */
+      --surface: #16171a;     /* tiles, cards, bands */
+      --surface-2: #1d1f23;   /* hover, alternating rows */
+      --line: #2c2e33;        /* borders */
+      --line-2: #34373c;      /* stronger borders, dashed rules */
+      --steel: #8b9097;       /* nuts, rod, small labels */
+      --text: #f2efe9;        /* headings */
+      --body: #c9ccd1;        /* paragraphs */
+      --muted: #9ea3a9;       /* secondary text */
+      --accent: #e8742c;      /* Roots orange */
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      --mono: ui-monospace, "SF Mono", Consolas, monospace;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
       color-scheme: dark;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 16px; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.55; }
+    body { margin: 0; background: var(--bg); color: var(--body); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
     a { color: var(--accent); }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-    section { border-top: 1px solid var(--line); }
-    section.wrap { padding-top: 48px; padding-bottom: 48px; }
-    h1, h2, h3 { line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 12px; }
-    h2 { font-size: 28px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    section.wrap { padding-top: 72px; padding-bottom: 72px; }
+    h1, h2, h3 { color: var(--text); line-height: 1.15; margin: 0 0 12px; }
+    h2 { font-size: 34px; letter-spacing: -0.02em; margin: 0; }
+    h3 { font-size: 19px; }
     p { margin: 0 0 14px; }
     .muted { color: var(--muted); }
 
-    /* Hero */
-    .hero { padding-top: 72px; padding-bottom: 56px; }
-    .hero h1 { font-size: clamp(44px, 9vw, 84px); font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; }
-    .hero h1 span { color: var(--accent); }
-    .tagline { font-size: 22px; font-weight: 600; margin-bottom: 18px; }
-    .hero p.lead { max-width: 640px; color: var(--muted); font-size: 18px; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-    .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font-weight: 600; background: var(--surface); }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: #111; }
-    .btn:hover { border-color: var(--accent); }
+    /* ===== Hardware details used all over the page ===== */
+    /* Stamped labels: small, monospaced, pressed into the metal. */
+    .mono { font-family: var(--mono); letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px; }
+    .stamp { text-shadow: 0 -1px 0 #000, 0 1px 0 rgba(255,255,255,0.07); }
+    /* Thread divider: the slanted pattern between sections. */
+    .thread { height: 12px; background: repeating-linear-gradient(112deg, #2c2e33 0 3px, #151619 3px 8px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    /* Hex nut shape, used for section numbers and the ends of the rod. */
+    .hex { clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+    /* Washer seen face-on: a colored ring with a hole. Set its color with --c. */
+    .washer-icon { --c: var(--accent); --hole: var(--surface); width: 34px; height: 34px; flex: none; border-radius: 50%; background: radial-gradient(circle, var(--hole) 0 7px, var(--c) 8px); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18), 0 2px 6px rgba(0,0,0,0.5); }
+    /* Section heading: hex nut with a number, then the title. */
+    .sec-head { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; }
+    .sec-head .hex { width: 52px; height: 46px; flex: none; background: #26282c; color: var(--accent); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 14px; }
+    .sec-head .hex.lit { background: var(--accent); color: var(--bg); font-weight: 700; }
+    .sec-head p { margin: 4px 0 0; font-size: 16px; color: var(--muted); }
+    .band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 
-    /* Washer rod illustration */
-    .rod { display: flex; align-items: center; margin: 36px 0 0; height: 62px; }
-    .rod .bar { height: 10px; background: linear-gradient(#9aa0a6, #5e646a); border-radius: 2px; flex: none; }
-    .rod .bar.start { width: 24px; }
-    .rod .bar.end { flex: 1 1 40px; max-width: 120px; }
-    .rod .washers { display: flex; align-items: center; gap: 1px; flex: 0 1 640px; min-width: 0; }
-    .rod .washer { flex: 1 1 0; min-width: 2px; height: 40px; padding: 0; border: 0; border-radius: 1px; cursor: pointer; transition: transform .1s; }
-    .rod .washer.cap { height: 58px; }
-    .rod .washer.dark { box-shadow: inset 0 0 0 1px #6b7178; }
-    .rod .washer:hover, .rod .washer:focus-visible { transform: scaleY(1.15); outline: none; filter: brightness(1.25); }
-    .rod-caption { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+    /* Buttons: cut corners like the faces of a bolt head. */
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 0; background: #26282c; color: var(--text); font-weight: 600; text-decoration: none; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%); }
+    .btn.primary { background: var(--accent); color: var(--bg); font-weight: 700; }
+    .btn:hover { filter: brightness(1.15); }
+
+    /* ===== Hero ===== */
+    .hero { padding-top: 40px; padding-bottom: 48px; }
+    .brand { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand .name { display: flex; align-items: center; gap: 12px; color: var(--text); font-weight: 700; }
+    .brand .hex { width: 34px; height: 30px; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+    .brand .hex::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); }
+    .hero-top { display: flex; flex-wrap: wrap; gap: 40px; align-items: end; margin-top: 64px; }
+    .hero-top > div { flex: 1 1 480px; min-width: 0; }
+    .hero h1 { font-size: clamp(48px, 8vw, 96px); line-height: 0.95; letter-spacing: -0.03em; font-weight: 800; margin: 0; }
+    .kicker { color: var(--accent); margin: 0 0 12px; }
+    .hero p.lead { flex: 1 1 400px; margin: 0; color: #b9bdc3; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+
+    /* The rod: every proper on the list, edge-on, between two hex nuts. */
+    .rod-box { margin-top: 56px; padding: 32px 0 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .rod { position: relative; display: flex; align-items: center; height: 88px; }
+    .rod::before { content: ""; position: absolute; left: 20px; right: 0; top: 35px; height: 18px; border-radius: 0 3px 3px 0; background: repeating-linear-gradient(100deg, #6d7077 0 2px, #3b3d42 2px 5px); }
+    .rod .nut { position: relative; flex: none; width: 44px; height: 72px; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); background: linear-gradient(90deg, #4a4d53, var(--steel) 45%, #3a3c41); }
+    .rod .nut.tail { width: 38px; height: 62px; margin-left: 2px; }
+    .rod .bar.end { flex: 1 1 24px; max-width: 80px; }
+    .rod .washers { position: relative; display: flex; align-items: center; gap: 1px; flex: 1 1 auto; min-width: 0; padding-left: 3px; }
+    .rod .washer { flex: 1 1 0; min-width: 2px; height: 62px; padding: 0; border: 0; border-radius: 2px; cursor: pointer; transition: transform .1s; }
+    .rod .washer.cap { height: 84px; }
+    .rod .washer.dark { box-shadow: inset 0 0 0 1px #4a4d53; }
+    .rod .washer:hover, .rod .washer:focus-visible { transform: scaleY(1.12); outline: none; filter: brightness(1.25); }
+    .rod-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+    .rod-caption { color: var(--steel); margin: 0; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; }
+    .legend i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.3); }
     ol.items li.flash { animation: flash 1.6s ease-out; }
     @keyframes flash { 0%, 30% { box-shadow: inset 0 0 0 2px var(--accent); } 100% { box-shadow: inset 0 0 0 2px transparent; } }
-    .rod .nut { width: 16px; height: 26px; background: #b9bec4; border-radius: 4px 9px 9px 4px; }
 
-    /* How it works */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
-    .tile h3 { font-size: 17px; margin-bottom: 6px; }
-    .tile p { margin: 0; color: var(--muted); font-size: 15.5px; }
+    /* ===== How it works: tiles split by thin lines ===== */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .tile { background: var(--surface); padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+    .tile h3 { margin: 6px 0 0; font-size: 20px; }
+    .tile p { margin: 0; color: #aeb2b8; font-size: 16px; }
 
-    /* Glossary */
-    dl.glossary { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 0; margin: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-    dl.glossary dt, dl.glossary dd { margin: 0; padding: 12px 16px; border-bottom: 1px solid var(--line); }
-    dl.glossary dt { font-weight: 700; background: var(--surface); }
-    dl.glossary dd { background: var(--surface-2); }
-    dl.glossary dd q { color: var(--muted); display: block; font-style: italic; }
-    dl.glossary dt:nth-last-of-type(1), dl.glossary dd:last-of-type { border-bottom: 0; }
+    /* ===== Getting it proper: steps threaded onto a rod ===== */
+    .steps-rod { position: relative; }
+    .steps-rod::before { content: ""; position: absolute; left: 0; right: 0; top: 37px; height: 10px; background: repeating-linear-gradient(100deg, #55585e 0 2px, #2e3035 2px 5px); }
+    ol.steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 28px; }
+    ol.steps li { display: flex; flex-direction: column; gap: 12px; }
+    ol.steps .big-washer { width: 84px; height: 84px; border-radius: 50%; display: flex; justify-content: center; padding-top: 5px; color: #1c1d20; font-weight: 700; background: radial-gradient(circle, var(--surface) 0 15px, var(--steel) 16px, var(--body) 30px, #6d7077 42px); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18), 0 2px 6px rgba(0,0,0,0.5); }
+    ol.steps strong { color: var(--text); font-size: 19px; }
+    ol.steps p { margin: 0; color: #aeb2b8; font-size: 16px; }
 
-    /* List controls */
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 18px 0 8px; }
-    .chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 14.5px; cursor: pointer; }
-    .chip[aria-pressed="true"] { border-color: var(--text); background: var(--surface-2); }
-    .dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35); flex: none; }
-    .search { flex: 1 1 220px; min-width: 200px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 15px; }
-    .count { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
+    /* ===== The language: spec-sheet style ===== */
+    dl.glossary { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); column-gap: 48px; }
+    dl.glossary > div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px dashed var(--line-2); }
+    dl.glossary dt { color: var(--accent); font-weight: 700; padding-top: 3px; }
+    dl.glossary dd { margin: 0; font-size: 16px; }
+    dl.glossary dd q { color: var(--steel); font-style: italic; }
 
-    /* Vibe groups */
-    .vibe { margin-top: 34px; }
-    .vibe-head { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
-    .washer-icon { width: 26px; height: 26px; border-radius: 50%; position: relative; flex: none; }
-    .washer-icon::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--surface); }
-    .vibe-head h3 { font-size: 22px; margin: 0; text-transform: uppercase; letter-spacing: 0.03em; }
-    .vibe-note { color: var(--muted); font-size: 15px; margin: 0 0 10px 38px; }
-    ol.items { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-    ol.items li { display: grid; grid-template-columns: 56px 1fr; gap: 4px 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--surface); }
-    ol.items li:last-child { border-bottom: 0; }
-    ol.items li:nth-child(even) { background: var(--surface-2); }
-    .num { font-family: var(--mono); font-weight: 700; color: var(--muted); grid-row: span 2; padding-top: 1px; }
-    .title { font-weight: 600; }
-    .proof { color: var(--muted); font-size: 14.5px; }
-    .proof::before { content: "Verified by: "; }
-    .cap-badge { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px; border: 1.5px solid; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text); vertical-align: 2px; }
-    .empty { color: var(--muted); padding: 20px 0; }
+    /* ===== Flair ===== */
+    .flair { display: flex; flex-wrap: wrap; gap: 40px; }
+    .flair > div:first-child { flex: 1 1 500px; min-width: 0; }
+    .card { padding: 24px; border: 1px solid var(--line-2); background: var(--surface); }
+    .card .mono { color: var(--steel); margin: 0 0 6px; }
+    .card p:last-child { margin: 0; font-size: 16px; }
+    .rule { flex: 1 1 340px; display: flex; flex-direction: column; justify-content: center; padding: 36px; background: #e9e6e1; color: var(--bg); }
+    .rule .mono { color: #5a5d62; margin: 0 0 12px; }
+    .rule p.big { margin: 0; font-size: 40px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
+    .rule p.big + p.big { color: #b5531b; }
 
-    /* Propose form */
-    form.propose { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 16px; max-width: 680px; }
-    label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+    /* ===== Lot days ===== */
+    .lot { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+    .lot > div:first-child { flex: 1 1 540px; min-width: 0; }
+    .lot .card { flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px; background: var(--bg); }
+    .lot .card .btn { width: 100%; min-height: 52px; }
+    .lot .card p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+
+    /* ===== Propose form ===== */
+    details.fold { border: 1px solid var(--line-2); }
+    details.fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; min-height: 44px; color: var(--accent); }
+    details.fold > summary::after { content: "+"; font-size: 20px; line-height: 1; }
+    details.fold[open] > summary::after { content: "\2212"; }
+    form.propose { padding: 0 24px 24px; display: grid; gap: 16px; max-width: 760px; }
+    label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; color: var(--text); }
     label .hint { font-weight: 400; color: var(--muted); font-size: 14px; }
-    input, select, textarea { font: inherit; font-size: 15.5px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+    input, select, textarea { font: inherit; font-size: 15.5px; padding: 12px; border-radius: 4px; border: 1px solid var(--line-2); background: #0d0e10; color: var(--text); }
     textarea { min-height: 84px; resize: vertical; }
-    input:focus, select:focus, textarea:focus, .search:focus, .chip:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    input:focus, select:focus, textarea:focus, .chip:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-    button.submit { justify-self: start; padding: 12px 20px; border-radius: 8px; border: 0; background: var(--accent); color: #111; font: inherit; font-weight: 700; cursor: pointer; }
+    button.submit { justify-self: start; }
     button.submit:disabled { opacity: 0.5; cursor: not-allowed; }
     .status { margin: 0; font-size: 15px; }
     .status.ok { color: #7fd19b; }
     .status.err { color: #ff8a80; }
-    .notice { background: var(--surface-2); border: 1px dashed var(--line); border-radius: 8px; padding: 12px 14px; color: var(--muted); font-size: 15px; }
+    .notice { background: var(--surface-2); border: 1px dashed var(--line-2); padding: 12px 14px; color: var(--muted); font-size: 15px; }
 
-    ol.steps { margin: 0; padding-left: 22px; display: grid; gap: 10px; max-width: 700px; }
-    ol.steps li::marker { color: var(--accent); font-weight: 700; }
-    p.notice { max-width: 700px; }
-
-    h3.sub { font-size: 18px; margin-top: 22px; }
-    details.fold > summary, details.vibe > summary { cursor: pointer; list-style: none; }
-    details.fold > summary::-webkit-details-marker, details.vibe > summary::-webkit-details-marker { display: none; }
-    details.fold > summary { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border-radius: 8px; background: var(--accent); color: #111; font-weight: 700; }
-    details.fold[open] > summary { background: var(--surface); color: var(--text); border: 1px solid var(--line); margin-bottom: 16px; }
-    details.fold > summary::after { content: "+"; font-size: 18px; line-height: 1; }
-    details.fold[open] > summary::after { content: "\2212"; }
-    details.vibe { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-    details.vibe > summary { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
-    details.vibe > summary:hover { background: var(--surface-2); border-radius: var(--radius); }
-    details.vibe > summary h3 { font-size: 20px; margin: 0; text-transform: uppercase; letter-spacing: 0.03em; }
-    details.vibe > summary .meta { margin-left: auto; color: var(--muted); font-size: 14px; white-space: nowrap; }
-    details.vibe > summary .chev { color: var(--muted); font-size: 20px; line-height: 1; transition: transform .15s; }
+    /* ===== The list ===== */
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
+    .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line-2); background: var(--surface); color: var(--body); font: inherit; font-size: 14.5px; cursor: pointer; }
+    .chip[aria-pressed="true"] { border-color: var(--text); color: var(--text); background: var(--surface-2); }
+    .dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35); flex: none; }
+    .search { flex: 1 1 260px; min-width: 200px; }
+    .count { color: var(--steel); margin: 4px 0 12px; font-family: var(--mono); font-size: 13px; }
+    #groups { border-top: 2px solid var(--line-2); }
+    details.vibe { border-bottom: 1px solid var(--line); }
+    details.vibe > summary { display: flex; align-items: center; gap: 18px; padding: 18px 4px; min-height: 44px; cursor: pointer; list-style: none; }
+    details.vibe > summary::-webkit-details-marker, details.fold > summary::-webkit-details-marker { display: none; }
+    details.fold > summary { cursor: pointer; list-style: none; }
+    details.vibe > summary:hover { background: var(--surface); }
+    details.vibe > summary .washer-icon { --hole: var(--bg); }
+    details.vibe > summary h3 { flex: 1; font-size: 21px; margin: 0; }
+    details.vibe > summary .meta { color: var(--body); white-space: nowrap; }
+    details.vibe > summary .chev { color: var(--steel); font-size: 20px; line-height: 1; transition: transform .15s; }
     details.vibe[open] > summary .chev { transform: rotate(90deg); }
-    details.vibe > .vibe-note { margin: 0 16px 12px; }
-    details.vibe > ol.items { margin: 0 12px 12px; }
-    summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .vibe-note { color: var(--muted); font-size: 15px; margin: 0 0 8px 56px; }
+    ol.items { list-style: none; margin: 0 0 16px 52px; padding: 0; }
+    ol.items li { display: grid; grid-template-columns: 64px 1fr; gap: 2px 12px; padding: 12px 4px; border-top: 1px dashed var(--line); }
+    .num { font-family: var(--mono); font-weight: 700; color: var(--accent); grid-row: span 2; padding-top: 1px; font-size: 14px; }
+    .title { color: var(--text); }
+    .proof { color: var(--steel); font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; }
+    .proof::before { content: "PROOF · "; }
+    .cap-badge { display: inline-block; margin-left: 8px; padding: 0 8px; border: 1.5px solid; font-family: var(--mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text); vertical-align: 2px; }
+    .empty { color: var(--muted); padding: 20px 0; }
 
-    footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+    footer.wrap { padding: 28px 24px 48px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--steel); font-size: 15px; }
 
     @media (max-width: 620px) {
+      section.wrap { padding-top: 56px; padding-bottom: 56px; }
+      h2 { font-size: 28px; }
       dl.glossary { grid-template-columns: 1fr; }
-      dl.glossary dt { border-bottom: 0; padding-bottom: 2px; }
+      dl.glossary > div { grid-template-columns: 1fr; gap: 4px; }
       .row2 { grid-template-columns: 1fr; }
       .vibe-note { margin-left: 0; }
+      ol.items { margin-left: 0; }
+      .steps-rod::before { display: none; }
+      .rod { height: 72px; }
+      .rod .washer { height: 48px; }
+      .rod .washer.cap { height: 66px; }
+      .rod .nut { width: 30px; height: 56px; }
+      .rod .nut.tail { width: 26px; height: 48px; }
+      .rod::before { top: 28px; height: 14px; }
+      .rule p.big { font-size: 32px; }
     }
   </style>
 </head>
 <body>
   <header class="hero wrap">
-    <h1>Proper <span>BoltStack</span></h1>
-    <p class="tagline">Get your propers.</p>
-    <p class="lead">Every time you pull off something worth respect, you earn a colored washer. The rider who saw you do it stamps it, and it goes on a bolt on your cage. You can't buy your way onto it. You earn it first, then you pick it up at the BoltStack table. Over time, your stack tells people what kind of rider you are without you having to say a word.</p>
+    <div class="brand">
+      <span class="name"><span class="hex" aria-hidden="true"></span><span class="mono">Proper BoltStack</span></span>
+      <span class="mono stamp" style="color: var(--steel)">M10 washer · 3/8″-16 rod · SW Michigan</span>
+    </div>
+    <div class="hero-top">
+      <div>
+        <p class="mono kicker">Earned, witnessed, stamped</p>
+        <h1>Get your<br>propers.</h1>
+      </div>
+      <p class="lead">Every time you pull off something worth respect, you earn a colored washer. The rider who saw you do it stamps it, and it goes on a bolt on your cage. You can't buy your way onto it. You earn it first, then you pick it up at the BoltStack table. Over time, your stack tells people what kind of rider you are without you having to say a word.</p>
+    </div>
     <div class="hero-actions">
       <a class="btn primary" href="#list">See the list</a>
       <a class="btn" href="#lot-days">Find an Event - LotDaze</a>
       <a class="btn" href="#propose">Propose one</a>
     </div>
-    <div class="rod" id="rod" role="group" aria-label="Every proper on the list, in order"></div>
-    <p class="rod-caption">A full stack: every proper on the list, in order. Tap one to see what it is.</p>
+    <div class="rod-box">
+      <div class="rod" id="rod" role="group" aria-label="Every proper on the list, in order"></div>
+      <div class="rod-foot">
+        <p class="rod-caption mono stamp">A full stack: every proper on the list, in order. Tap one to see what it is.</p>
+        <div class="legend mono" id="legend" aria-hidden="true"></div>
+      </div>
+    </div>
   </header>
+
+  <div class="thread"></div>
 
   <main>
     <section class="wrap" id="how">
-      <h2>How it works</h2>
+      <div class="sec-head"><span class="hex">01</span><h2>How it works</h2></div>
       <div class="grid">
-        <div class="tile"><h3>One washer, one proper</h3><p>Each accomplishment gets you one washer. The color tells people which vibe it came from.</p></div>
-        <div class="tile"><h3>The stamper</h3><p>Someone who already has a stack has to see it happen or check the proof. Then they stamp the date and their initials into the washer. If there's no stamp, it doesn't count.</p></div>
-        <div class="tile"><h3>The Sprout comes first</h3><p>Your first washer comes from whoever brought you out to your first lot day or group ride. Everybody can tell you who gave them theirs.</p></div>
-        <div class="tile"><h3>Capstones</h3><p>Each of the vibes have one big accomplishment that gets a larger washer, so it stands out in the stack.</p></div>
-        <div class="tile"><h3>Stunts stay on the lot</h3><p>Stunt washers only get stamped at lot days or closed venues. Nobody's earning one on the street.</p></div>
-        <div class="tile"><h3>Earn it, then get it proper</h3><p>You can't buy a washer you haven't earned. Once a stamper signs off, you pay a few bucks at the BoltStack table for the engraved washer and the stamping. After that it's yours for good.</p></div>
+        <div class="tile"><span class="washer-icon" style="--c: #e8742c"></span><h3>One washer, one proper</h3><p>Each accomplishment gets you one washer. The color tells people which vibe it came from.</p></div>
+        <div class="tile"><span class="washer-icon" style="--c: #d62a2a"></span><h3>The stamper</h3><p>Someone who already has a stack has to see it happen or check the proof. Then they stamp the date and their initials into the washer. If there's no stamp, it doesn't count.</p></div>
+        <div class="tile"><span class="washer-icon" style="--c: #2e9b4e"></span><h3>The Sprout comes first</h3><p>Your first washer comes from whoever brought you out to your first lot day or group ride. Everybody can tell you who gave them theirs.</p></div>
+        <div class="tile"><span class="washer-icon" style="--c: #c9a227"></span><h3>Capstones</h3><p>Each of the vibes have one big accomplishment that gets a larger washer, so it stands out in the stack.</p></div>
+        <div class="tile"><span class="washer-icon" style="--c: #2f6fd6"></span><h3>Stunts stay on the lot</h3><p>Stunt washers only get stamped at lot days or closed venues. Nobody's earning one on the street.</p></div>
+        <div class="tile"><span class="washer-icon" style="--c: #7b3fbf"></span><h3>Earn it, then get it proper</h3><p>You can't buy a washer you haven't earned. Once a stamper signs off, you pay a few bucks at the BoltStack table for the engraved washer and the stamping. After that it's yours for good.</p></div>
       </div>
     </section>
 
-    <section class="wrap" id="steps">
-      <h2>Getting it proper</h2>
-      <ol class="steps">
-        <li><strong>Pull it off.</strong> Do the thing in front of someone who already has a stack, or bring them the proof.</li>
-        <li><strong>Get the nod.</strong> The stamper signs off.</li>
-        <li><strong>Hit the table.</strong> Come find the BoltStack table and pay for your washer.</li>
-        <li><strong>Get stamped proper.</strong> The stamper strikes the date and their initials into it, right there.</li>
-        <li><strong>Stack it.</strong> Thread it on next to your last one.</li>
-      </ol>
-    </section>
+    <div class="band">
+      <section class="wrap" id="steps">
+        <div class="sec-head"><span class="hex">02</span><h2>Getting it proper</h2></div>
+        <div class="steps-rod">
+          <ol class="steps">
+            <li><span class="big-washer mono stamp" aria-hidden="true">01</span><strong>Pull it off.</strong><p>Do the thing in front of someone who already has a stack, or bring them the proof.</p></li>
+            <li><span class="big-washer mono stamp" aria-hidden="true">02</span><strong>Get the nod.</strong><p>The stamper signs off.</p></li>
+            <li><span class="big-washer mono stamp" aria-hidden="true">03</span><strong>Hit the table.</strong><p>Come find the BoltStack table and pay for your washer.</p></li>
+            <li><span class="big-washer mono stamp" aria-hidden="true">04</span><strong>Get stamped proper.</strong><p>The stamper strikes the date and their initials into it, right there.</p></li>
+            <li><span class="big-washer mono stamp" aria-hidden="true">05</span><strong>Stack it.</strong><p>Thread it on next to your last one.</p></li>
+          </ol>
+        </div>
+      </section>
+    </div>
 
     <section class="wrap" id="language">
-      <h2>The language</h2>
+      <div class="sec-head"><span class="hex">03</span><h2>The language</h2></div>
       <dl class="glossary">
-        <dt>Propers</dt><dd>Respect you've earned. The whole system runs on it.<q>He came out for his propers.</q></dd>
-        <dt>A proper</dt><dd>One stamped washer.<q>She got three propers at the lot today.</q></dd>
-        <dt>Getting your propers</dt><dd>Earning washers at a lot day or ride.<q>Bring the bike Saturday, you're getting your propers.</q></dd>
-        <dt>Stamped proper</dt><dd>When a witness strikes their initials into your washer.<q>Held the 12 o'clock, got stamped proper.</q></dd>
-        <dt>The stamper</dt><dd>The witness who checks the feat and stamps the washer.<q>Who was your stamper?</q></dd>
-        <dt>Your BoltStack</dt><dd>The rod and every proper on it.<q>How deep's your stack?</q></dd>
-        <dt>Deep</dt><dd>How many propers someone has.<q>He's 40 deep.</q></dd>
-        <dt>Stacked proper</dt><dd>A deep stack with every vibe on it.<q>She's stacked proper.</q></dd>
+        <div><dt class="mono stamp">Propers</dt><dd>Respect you've earned. The whole system runs on it. <q>He came out for his propers.</q></dd></div>
+        <div><dt class="mono stamp">A proper</dt><dd>One stamped washer. <q>She got three propers at the lot today.</q></dd></div>
+        <div><dt class="mono stamp">Getting your propers</dt><dd>Earning washers at a lot day or ride. <q>Bring the bike Saturday, you're getting your propers.</q></dd></div>
+        <div><dt class="mono stamp">Stamped proper</dt><dd>When a witness strikes their initials into your washer. <q>Held the 12 o'clock, got stamped proper.</q></dd></div>
+        <div><dt class="mono stamp">The stamper</dt><dd>The witness who checks the feat and stamps the washer. <q>Who was your stamper?</q></dd></div>
+        <div><dt class="mono stamp">Your BoltStack</dt><dd>The rod and every proper on it. <q>How deep's your stack?</q></dd></div>
+        <div><dt class="mono stamp">Deep</dt><dd>How many propers someone has. <q>He's 40 deep.</q></dd></div>
+        <div><dt class="mono stamp">Stacked proper</dt><dd>A deep stack with every vibe on it. <q>She's stacked proper.</q></dd></div>
       </dl>
     </section>
 
+    <div class="thread"></div>
+
     <section class="wrap" id="flair">
-      <h2>Flair</h2>
-      <p>Not everything on a stack has to be earned. I 3D print flair that rides right next to your propers: lot day tokens that prove you were there, crew tokens, dividers between your colors, and end caps. Those you can just buy.</p>
-      <p class="muted">The rule is simple: metal is earned, plastic is flair. A proper is always a round metal washer, and flair never is, so nobody mixes them up. I'm working on the first batch now.</p>
-      <h3 class="sub">Season drops and limited editions</h3>
-      <p>Every riding season, a handful of new accomplishments drop and get added to the list, numbered 101 and up. Lot days and big ride outs get their own limited-run flair, printed for that event only. If you weren't there, you can't get it.</p>
+      <div class="sec-head"><span class="hex">04</span><h2>Flair</h2></div>
+      <div class="flair">
+        <div>
+          <p>Not everything on a stack has to be earned. I 3D print flair that rides right next to your propers: lot day tokens that prove you were there, crew tokens, dividers between your colors, and end caps. Those you can just buy.</p>
+          <p>A proper is always a round metal washer, and flair never is, so nobody mixes them up. I'm working on the first batch now.</p>
+          <div class="card">
+            <p class="mono">Season drops and limited editions</p>
+            <p>Every riding season, a handful of new accomplishments drop and get added to the list, numbered 101 and up. Lot days and big ride outs get their own limited-run flair, printed for that event only. If you weren't there, you can't get it.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <p class="mono">The rule</p>
+          <p class="big">Metal is earned.</p>
+          <p class="big">Plastic is flair.</p>
+        </div>
+      </div>
     </section>
 
-    <section class="wrap" id="lot-days">
-      <h2>Get out there, go riding, do cool stuff. Find an event on LotDaze.</h2>
-      <p>Lot days, ride outs and meetups live on LotDaze now. It's the app I'm building for our scene. You can find events near you, RSVP, and see where the lot is once the host is ready to share it. Your Proper BoltStack ties into your LotDaze profile too.</p>
-      <p>The table goes wherever the riders are, so that's also where you'll find me. I'm at as many lot days as I can get to, and I host some too.</p>
-      <p><a class="btn primary" id="lotdaze-link" href="#" target="_blank" rel="noopener">Get on LotDaze</a></p>
-      <p class="muted">LotDaze is 18 and up, and it's still early, so expect some rough edges. It runs on handles, not real names. Exact spots stay hidden until the host shares them.</p>
-    </section>
+    <div class="band">
+      <section class="wrap" id="lot-days">
+        <div class="lot">
+          <div>
+            <div class="sec-head"><span class="hex">05</span><h2>Get out there, go riding, do cool stuff. Find an event on LotDaze.</h2></div>
+            <p>Lot days, ride outs and meetups live on LotDaze now. It's the app I'm building for our scene. You can find events near you, RSVP, and see where the lot is once the host is ready to share it. Your Proper BoltStack ties into your LotDaze profile too.</p>
+            <p>The table goes wherever the riders are, so that's also where you'll find me. I'm at as many lot days as I can get to, and I host some too.</p>
+          </div>
+          <div class="card">
+            <a class="btn primary" id="lotdaze-link" href="#" target="_blank" rel="noopener">Get on LotDaze</a>
+            <p>LotDaze is 18 and up, and it's still early, so expect some rough edges. It runs on handles, not real names. Exact spots stay hidden until the host shares them.</p>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <section class="wrap" id="propose">
-      <h2>Propose one</h2>
-      <p class="muted">Think something's missing? Send it in. I read every one, and the good ones get added. Just make sure it's something a stamper can actually check, either by seeing it happen or with some kind of record.</p>
+      <div class="sec-head"><span class="hex">06</span><div><h2>Propose one</h2><p>Think something's missing? Send it in. I read every one, and the good ones get added. Just make sure it's something a stamper can actually check, either by seeing it happen or with some kind of record.</p></div></div>
       <details class="fold" id="propose-fold">
-        <summary>Open the proposal form</summary>
+        <summary class="mono">Open the proposal form</summary>
       <form class="propose" id="propose-form" novalidate>
         <div class="notice" id="form-off" hidden>Proposals aren't open yet. Check back soon.</div>
         <label>The accomplishment
@@ -243,26 +335,27 @@
         <div class="hp" aria-hidden="true">
           <label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label>
         </div>
-        <button class="submit" type="submit">Send proposal</button>
+        <button class="submit btn primary" type="submit">Send proposal</button>
         <p class="status" id="form-status" role="status"></p>
       </form>
       </details>
     </section>
+
     <section class="wrap" id="list">
-      <h2>The 100</h2>
-      <p class="muted">Each one lists how it gets proved, so nobody has to take anybody's word for it. Tap a vibe to open it.</p>
+      <div class="sec-head"><span class="hex lit">100</span><div><h2>The 100</h2><p>Each one lists how it gets proved, so nobody has to take anybody's word for it. Tap a vibe to open it.</p></div></div>
       <div class="controls" id="chips" role="group" aria-label="Filter by vibe"></div>
       <div class="controls">
-        <input class="search" id="search" type="search" placeholder="Search accomplishments" aria-label="Search accomplishments">
+        <input class="search" id="search" type="search" placeholder="Search: wheelie, rain, chain…" aria-label="Search accomplishments">
       </div>
       <p class="count" id="count" aria-live="polite"></p>
       <div id="groups"></div>
     </section>
-
   </main>
 
+  <div class="thread"></div>
   <footer class="wrap">
-    Proper BoltStack · Southwest Michigan · Ride your own ride, and earn your own stack.
+    <span class="mono stamp">Proper BoltStack · Southwest Michigan</span>
+    <span>Ride your own ride, and earn your own stack.</span>
   </footer>
 
   <script src="app.js"></script>

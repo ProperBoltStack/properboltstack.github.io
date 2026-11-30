@@ -40,22 +40,32 @@ function init(vibes, items) {
   // Each washer is a button: tapping it opens that item in the list below.
   var byNum = {};
   var rod = document.getElementById("rod");
-  var start = document.createElement("div"); start.className = "bar start"; rod.appendChild(start);
+  // Rod parts: hex nut, the washers, a second nut. The threaded rod behind them is drawn in CSS (.rod::before).
+  var head = document.createElement("div"); head.className = "nut"; rod.appendChild(head);
   var washers = document.createElement("div"); washers.className = "washers"; rod.appendChild(washers);
   items.forEach(function (it) {
     var v = byKey[it.vibe];
     var w = document.createElement("button");
     w.type = "button";
     w.className = "washer" + (it.capstone ? " cap" : "");
-    w.style.background = v.color;
+    // A light-to-dark shine on top of the vibe color makes it read as metal.
+    w.style.background = "linear-gradient(90deg, rgba(255,255,255,.38), rgba(255,255,255,0) 55%, rgba(0,0,0,.35)), " + v.color;
     if (v.color === "#1c1c1c") w.classList.add("dark");
     w.title = "#" + String(it.n).padStart(3, "0") + " " + it.title;
     w.setAttribute("aria-label", "#" + it.n + ": " + it.title + " (" + v.name + ")");
     w.addEventListener("click", function () { showItem(it.n); });
     washers.appendChild(w);
   });
-  var nut = document.createElement("div"); nut.className = "nut"; rod.appendChild(nut);
-  var end = document.createElement("div"); end.className = "bar end"; rod.appendChild(end);
+  var nut = document.createElement("div"); nut.className = "nut tail"; rod.appendChild(nut);
+
+  // Color key under the rod: one dot per vibe.
+  var legend = document.getElementById("legend");
+  vibes.forEach(function (v) {
+    var s = document.createElement("span");
+    var dot = document.createElement("i"); swatch(dot, v.color);
+    s.appendChild(dot); s.appendChild(document.createTextNode(v.name));
+    legend.appendChild(s);
+  });
 
   // Open the item's vibe in the list, scroll to it and flash it.
   function showItem(n) {
@@ -116,11 +126,11 @@ function init(vibes, items) {
       wrap.open = !!(q || active === v.key || openVibes[v.key]);
       wrap.addEventListener("toggle", function () { if (!q && active === "all") openVibes[v.key] = wrap.open; });
       var sum = document.createElement("summary");
-      var icon = document.createElement("span"); icon.className = "washer-icon"; swatch(icon, v.color);
+      var icon = document.createElement("span"); icon.className = "washer-icon"; icon.style.setProperty("--c", v.color);
       var h = document.createElement("h3"); h.textContent = v.name;
       var meta = document.createElement("span"); meta.className = "meta";
       var total = items.filter(function (it) { return it.vibe === v.key; }).length;
-      meta.textContent = q ? list.length + " of " + total + " match" : total + " propers";
+      meta.textContent = q ? list.length + " of " + total + " match" : total + " deep";
       var chev = document.createElement("span"); chev.className = "chev"; chev.setAttribute("aria-hidden", "true"); chev.textContent = "\u203A";
       sum.appendChild(icon); sum.appendChild(h); sum.appendChild(meta); sum.appendChild(chev);
       wrap.appendChild(sum);

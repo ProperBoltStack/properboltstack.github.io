@@ -64,6 +64,18 @@ To preview the site locally, run `python -m http.server` in the repo folder and 
 
 Before launch, numbers can be swapped freely. After launch, never renumber or reuse a number: a washer stamped #037 has to mean the same thing forever. The checker catches duplicate numbers, but it can't tell that you renumbered something.
 
+## The look
+
+All the styling is in the `<style>` block at the top of `index.html`. The colors, fonts and the page width are set once in `:root` at the top of that block; change a value there and the whole page follows. The hardware details each have a short comment above them:
+
+- `.thread`: the slanted thread pattern between sections. Delete a `<div class="thread"></div>` line in the page to drop one.
+- `.hex`: the hex nut shape behind the section numbers (01 to 06). The number is just text in the page.
+- `.washer-icon`: a washer seen face-on. Its color comes from `--c`, e.g. `style="--c: #2e9b4e"`.
+- `.btn`: the cut-corner buttons. Add `primary` for the orange one.
+- `.mono` and `.stamp`: the small, spaced-out capital labels that look pressed into metal.
+
+The rod in the hero is built by `app.js` from the list, so it updates on its own when washers are added.
+
 ## LotDaze link
 
 The "Get on LotDaze" button in the Lot days section reads its address from `LOTDAZE_URL` at the top of `app.js`. It points at the alpha (`https://lotdaze.recd-it.app`) for now. When LotDaze moves to production, change that one line; the smoke test checks the button uses it.
