@@ -1,5 +1,9 @@
 """Smoke test: load the site in a real browser and make sure the main pieces work.
 
+The list comes from the Proper BoltStack database (fn_pbs_catalog). The test never calls the real
+database: the request is caught and answered with scripts/fixtures/catalog.json (the list as it was
+imported, in the shape the database returns it). It also checks that app.js has the database key set.
+
 It checks that the page loads without script errors, the whole list shows up,
 the rod has one washer per item, the vibe sections and filters work, and the
 proposal form sends what it should. The form test never reaches Formspree:
@@ -23,10 +27,16 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-data = json.loads((ROOT / "data" / "accomplishments.json").read_text(encoding="utf-8"))
-active = [a for a in data["accomplishments"] if a["status"] == "active"]
-vibes = data["vibes"]
-capstones = [a for a in active if a["capstone"]]
+FIXTURE = (ROOT / "scripts" / "fixtures" / "catalog.json").read_text(encoding="utf-8")
+rows = json.loads(FIXTURE)
+active = [r for r in rows if r["number"] is not None]
+vibes = []
+for r in active:
+    if r["vibe"] not in [v["name"] for v in vibes]:
+        vibes.append({"name": r["vibe"]})
+capstones = [r for r in active if r["is_capstone"]]
+APP_JS = (ROOT / "app.js").read_text(encoding="utf-8")
+KEY_SET = 'var SUPABASE_KEY = "";' not in APP_JS
 
 failures = []
 # Uses Playwright's own Chromium. Set CHROME_PATH to use a browser you already have instead.
@@ -65,17 +75,34 @@ with sync_playwright() as p:
             route.fulfill(status=200, content_type="application/json", body='{"ok":true}')
 
         page.route("https://formspree.io/**", fake_formspree)
+
+        # Answer the database call with the fixture, and remember that the page made it.
+        db_calls = []
+
+        def fake_catalog(route):
+            db_calls.append(route.request.headers.get("apikey", ""))
+            route.fulfill(status=200, content_type="application/json", body=FIXTURE)
+
+        page.route("**/rest/v1/rpc/fn_pbs_catalog", fake_catalog)
+        if not KEY_SET:
+            # Let the rest of the test run; the key check below still fails.
+            page.route("**/app.js", lambda route: route.fulfill(
+                status=200, content_type="application/javascript",
+                body=APP_JS.replace('var SUPABASE_KEY = "";', 'var SUPABASE_KEY = "test-key";')))
         page.set_default_timeout(5000)
         page.goto(url)
         try:
             page.wait_for_selector("details.vibe", timeout=10000)
         except Exception:
             check("page builds the list", False,
-                  "; ".join(errors) or "the vibe sections never appeared; app.js or the JSON file is probably broken")
+                  "; ".join(errors) or "the vibe sections never appeared; app.js is probably broken")
             page.close()
             continue
 
         check("no script errors on load", not errors, "; ".join(errors))
+        check("SUPABASE_KEY is set in app.js", KEY_SET, "paste the project's publishable (anon) key into app.js")
+        check("the list comes from the database (one fn_pbs_catalog call, with the key)",
+              len(db_calls) == 1 and bool(db_calls[0]), str(db_calls))
         count = page.locator("#count").inner_text()
         check(f"list shows all {len(active)} active items", count == f"Showing all {len(active)}.", count)
         check("one vibe section per vibe", page.locator("details.vibe").count() == len(vibes))
