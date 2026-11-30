@@ -4,6 +4,12 @@
 // https://formspree.io/f/XXXXXXXX) and paste it below. Until then the form stays switched off.
 var FORMSPREE_FORM_ID = "mgakrpob";
 
+// Where the "Get on LotDaze" button goes. LotDaze is in alpha on this address for now;
+// when it moves to its production address, change this one line.
+var LOTDAZE_URL = "https://lotdaze.recd-it.app";
+
+document.getElementById("lotdaze-link").href = LOTDAZE_URL;
+
 // The list itself lives in data/accomplishments.json. Only active items are shown.
 fetch("data/accomplishments.json", { cache: "no-cache" })
   .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })

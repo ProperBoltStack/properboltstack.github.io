@@ -64,6 +64,10 @@ To preview the site locally, run `python -m http.server` in the repo folder and 
 
 Before launch, numbers can be swapped freely. After launch, never renumber or reuse a number: a washer stamped #037 has to mean the same thing forever. The checker catches duplicate numbers, but it can't tell that you renumbered something.
 
+## LotDaze link
+
+The "Get on LotDaze" button in the Lot days section reads its address from `LOTDAZE_URL` at the top of `app.js`. It points at the alpha (`https://lotdaze.recd-it.app`) for now. When LotDaze moves to production, change that one line; the smoke test checks the button uses it.
+
 ## Proposals
 
 The form posts to Formspree (form ID `mgakrpob`, set at the top of `app.js`). Proposals arrive by email and on the Formspree dashboard. The free plan takes 50 a month.

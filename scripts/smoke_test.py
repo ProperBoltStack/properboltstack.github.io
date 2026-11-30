@@ -85,6 +85,12 @@ with sync_playwright() as p:
         check("page doesn't scroll sideways",
               page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
 
+        # The Lot days section hands off to LotDaze, using the one address set in app.js.
+        lotdaze = page.evaluate("typeof LOTDAZE_URL === 'string' ? LOTDAZE_URL : ''")
+        href = page.locator("#lotdaze-link").get_attribute("href")
+        check("LotDaze button points at LOTDAZE_URL", bool(lotdaze) and href == lotdaze, f"{href} vs {lotdaze}")
+        check("LotDaze button opens in a new tab", page.locator("#lotdaze-link").get_attribute("target") == "_blank")
+
         # Tapping a washer opens that item in the list.
         first = min(active, key=lambda a: a["number"])
         page.locator("#rod .washer").first.click()
