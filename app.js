@@ -17,7 +17,7 @@ document.getElementById("lotdaze-link").href = LOTDAZE_URL;
 // SUPABASE_KEY is the project's publishable ("anon") key. It is meant to be public (every visitor's
 // browser gets it), so it's fine in this file. Never put the secret/service_role key here.
 var SUPABASE_URL = "https://patqhjoxxicpmohrepfu.supabase.co";
-var SUPABASE_KEY = "";
+var SUPABASE_KEY = "sb_publishable_RuwrFsyjDD1plBBxRw3xoQ_hnDprqy4";
 
 function loadList() {
   if (!SUPABASE_KEY) return Promise.reject(new Error("SUPABASE_KEY is empty"));
