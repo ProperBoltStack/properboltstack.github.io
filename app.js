@@ -77,7 +77,8 @@ function init(vibes, items) {
     w.type = "button";
     w.className = "washer" + (it.capstone ? " cap" : "");
     // A light-to-dark shine on top of the vibe color makes it read as metal.
-    w.style.background = "linear-gradient(90deg, rgba(255,255,255,.38), rgba(255,255,255,0) 55%, rgba(0,0,0,.35)), " + v.color;
+    // The shine itself is in the CSS (.rod .washer), so it can turn with the rod on phones.
+    w.style.setProperty("--c", v.color);
     if (v.color === "#1c1c1c") w.classList.add("dark");
     w.title = "#" + String(it.n).padStart(3, "0") + " " + it.title;
     w.setAttribute("aria-label", "#" + it.n + ": " + it.title + " (" + v.name + ")");
