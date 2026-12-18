@@ -75,9 +75,8 @@
     .rod::before { content: ""; position: absolute; left: 20px; right: 0; top: 35px; height: 18px; border-radius: 0 3px 3px 0; background: repeating-linear-gradient(100deg, #6d7077 0 2px, #3b3d42 2px 5px); }
     .rod .nut { position: relative; flex: none; width: 44px; height: 72px; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); background: linear-gradient(90deg, #4a4d53, var(--steel) 45%, #3a3c41); }
     .rod .nut.tail { width: 38px; height: 62px; margin-left: 2px; }
-    .rod .bar.end { flex: 1 1 24px; max-width: 80px; }
     .rod .washers { position: relative; display: flex; align-items: center; gap: 1px; flex: 1 1 auto; min-width: 0; padding-left: 3px; }
-    .rod .washer { flex: 1 1 0; min-width: 2px; height: 62px; padding: 0; border: 0; border-radius: 2px; cursor: pointer; transition: transform .1s; }
+    .rod .washer { --c: var(--accent); flex: 1 1 0; min-width: 2px; height: 62px; padding: 0; border: 0; border-radius: 2px; cursor: pointer; transition: transform .1s; background: linear-gradient(90deg, rgba(255,255,255,.38), rgba(255,255,255,0) 55%, rgba(0,0,0,.35)), var(--c); }
     .rod .washer.cap { height: 84px; }
     .rod .washer.dark { box-shadow: inset 0 0 0 1px #4a4d53; }
     .rod .washer:hover, .rod .washer:focus-visible { transform: scaleY(1.12); outline: none; filter: brightness(1.25); }
@@ -188,12 +187,18 @@
       .vibe-note { margin-left: 0; }
       ol.items { margin-left: 0; }
       .steps-rod::before { display: none; }
-      .rod { height: 72px; }
-      .rod .washer { height: 48px; }
-      .rod .washer.cap { height: 66px; }
-      .rod .nut { width: 30px; height: 56px; }
-      .rod .nut.tail { width: 26px; height: 48px; }
-      .rod::before { top: 28px; height: 14px; }
+      /* On phones the rod stands up: nut on top, washers stacked down, key beside it. */
+      .rod-box { display: flex; gap: 20px; align-items: flex-start; }
+      .rod { flex: none; flex-direction: column; width: 132px; height: auto; }
+      .rod::before { left: 50%; right: auto; top: 20px; bottom: 0; width: 14px; height: auto; transform: translateX(-50%); border-radius: 0 0 3px 3px; background: repeating-linear-gradient(10deg, #6d7077 0 2px, #3b3d42 2px 5px); }
+      .rod .nut { width: 64px; height: 38px; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); background: linear-gradient(180deg, #4a4d53, var(--steel) 45%, #3a3c41); }
+      .rod .nut.tail { width: 56px; height: 32px; margin: 2px 0 24px; }
+      .rod .washers { flex-direction: column; gap: 1px; padding: 3px 0 0; width: 100%; }
+      .rod .washer { flex: none; width: 100px; height: 3px; min-width: 0; background: linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,0) 55%, rgba(0,0,0,.35)), var(--c); }
+      .rod .washer.cap { width: 132px; height: 4px; }
+      .rod .washer:hover, .rod .washer:focus-visible { transform: scaleX(1.12); }
+      .rod-foot { flex: 1; min-width: 0; flex-direction: column; margin-top: 0; }
+      .legend { flex-direction: column; gap: 10px; }
       .rule p.big { font-size: 32px; }
     }
   </style>
